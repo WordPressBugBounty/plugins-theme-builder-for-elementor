@@ -40,7 +40,10 @@ class Resolver {
 			array(
 				'post_type'      => Post_Type::NAME,
 				'post_status'    => 'publish',
-				'posts_per_page' => 500,
+				// All templates with conditions: a fixed limit left old templates (often the site header) out of the
+				// index once a site had many templates.
+				'posts_per_page' => -1,
+				'meta_key'       => Template::META_CONDITIONS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Runs only when the index is rebuilt.
 				'fields'         => 'ids',
 				'orderby'        => 'modified',
 				'order'          => 'DESC',

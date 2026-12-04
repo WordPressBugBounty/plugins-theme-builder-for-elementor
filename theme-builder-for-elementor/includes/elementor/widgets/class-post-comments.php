@@ -96,8 +96,20 @@ class Post_Comments extends Base {
 		if ( ! is_singular() || ( ! comments_open() && ! get_comments_number() ) ) {
 			return;
 		}
+		// Block themes have no comments.php; WordPress would fall back to its deprecated one.
+		$own = static function () {
+			return TBFE_PATH . 'templates/parts/comments.php';
+		};
+		// Not locate_template(): it also finds the deprecated file of WordPress.
+		$theme_file = file_exists( get_stylesheet_directory() . '/comments.php' ) || file_exists( get_template_directory() . '/comments.php' );
+		if ( ! $theme_file ) {
+			add_filter( 'comments_template', $own );
+		}
 		echo '<div class="tbfe-comments">';
 		comments_template();
 		echo '</div>';
+		if ( ! $theme_file ) {
+			remove_filter( 'comments_template', $own );
+		}
 	}
 }

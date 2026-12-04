@@ -58,7 +58,7 @@ class Remote {
 	 */
 	private static function state() {
 		$state = get_site_option( self::OPTION );
-		return array_merge(
+		$state = array_merge(
 			array(
 				'index'  => null,
 				'loaded' => 0,
@@ -66,6 +66,24 @@ class Remote {
 			),
 			is_array( $state ) ? $state : array()
 		);
+		// The list is stored compressed (see save()).
+		if ( is_string( $state['index'] ) ) {
+			$index          = 0 === strpos( $state['index'], 'gz:' ) && function_exists( 'gzuncompress' ) ? gzuncompress( base64_decode( substr( $state['index'], 3 ) ) ) : false; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Compressed copy of the library list stored by save().
+			$index          = false !== $index ? json_decode( $index, true ) : null;
+			$state['index'] = is_array( $index ) ? $index : null;
+		}
+		return $state;
+	}
+
+	/**
+	 * Stores the state. The list is over 1 MB, more than a MySQL server with the default max_allowed_packet takes in one
+	 * query (the update then fails and the library seemed unavailable), so it is stored compressed.
+	 */
+	private static function save( array $state ) {
+		if ( is_array( $state['index'] ) && function_exists( 'gzcompress' ) ) {
+			$state['index'] = 'gz:' . base64_encode( gzcompress( wp_json_encode( $state['index'] ), 6 ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Binary data in an option.
+		}
+		update_site_option( self::OPTION, $state );
 	}
 
 	/**
@@ -129,7 +147,7 @@ class Remote {
 	private static function load() {
 		$state          = self::state();
 		$state['tried'] = time();
-		update_site_option( self::OPTION, $state );
+		self::save( $state );
 
 		$response = self::get( self::base() . '/list', 10 );
 		$data     = ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) ? json_decode( (string) wp_remote_retrieve_body( $response ), true ) : null;
@@ -139,7 +157,7 @@ class Remote {
 
 		$state['index']  = self::sanitize( $data );
 		$state['loaded'] = time();
-		update_site_option( self::OPTION, $state );
+		self::save( $state );
 		Previews::schedule_prune();
 		return $state['index'];
 	}

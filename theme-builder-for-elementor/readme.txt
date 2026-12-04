@@ -1,18 +1,20 @@
-=== Theme Builder For Elementor ===
+=== Theme Builder For Elementor & Starter Templates ===
 Contributors: theblockswp
-Tags: elementor, theme builder, header footer, templates, archive
+Tags: elementor, theme builder, starter templates, header footer, templates
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Design the header, footer, posts, archives, search and 404 page of any theme with the free Elementor – with display conditions and ready templates.
+Free Theme Builder For Elementor – header, footer, posts and archives, plus starter templates and whole websites to import. No Elementor Pro needed.
 
 == Description ==
 
-**Theme Builder For Elementor** lets you design every part of your site with the free Elementor – no Elementor Pro needed. Make a header, a footer, the layout of your posts and pages, the blog and category archives, the search results and the 404 page, choose where each one is shown, and the plugin puts it in place of the parts of your theme.
+**Free Theme Builder For Elementor** lets you design every part of your site with the free Elementor – no Elementor Pro needed. Make a header, a footer, the layout of your posts and pages, the blog and category archives, the search results and the 404 page, choose where each one is shown, and the plugin puts it in place of the parts of your theme.
+
+Don't want to start from an empty page? The **starter templates** give you ready-made headers, footers, layouts and sections, and whole websites you import in a few clicks – then change anything in Elementor.
 
 [Live demos](https://demos.blocks-wp.com/) · [Documentation](https://blocks-wp.com/docs/theme-builder-for-elementor/)
 
@@ -49,11 +51,11 @@ The Posts widget follows the current query, so one archive template shows the ri
 
 Make the header sticky, shrink it on scroll, hide it while the visitor scrolls down, or lay it transparently over the top of the page – on all devices or only on desktop.
 
-= Template Library and Websites Import =
+= Starter templates: Template Library and Websites Import =
 
 Start from a finished design instead of an empty page:
 
-* **Template Library** – ready-made headers, footers, single posts, archives, search and 404 pages, post cards and sections. Preview them live and import them as drafts in one click, or insert a section right in the Elementor editor.
+* **Template Library** – starter templates of every type: headers, footers, single posts, archives, search and 404 pages, post cards and sections. Preview them live and import them as drafts in one click, or insert a section right in the Elementor editor.
 * **Websites Import** – complete websites. Filter them by industry, Free or PRO, open one, pick the pages you need and import them with the header, the footer and the layouts of posts and archives.
 * **Your colors** – keep the colors of a demo or choose a palette or your own colors in a live preview before the import, optionally as the global colors of Elementor.
 * **New designs** appear without a plugin update, with a short notice in the dashboard showing the newest ones.
@@ -137,6 +139,13 @@ Use only one theme builder for the same part of the site.
 8. Theme Builder PRO: WooCommerce shop, popups and mega menus, shown locked in the free plugin
 
 == Changelog ==
+
+= 2.0.2 =
+* Tested with WordPress 7.2 and Elementor 4.4.
+* Fix: with more than 500 templates, the oldest ones (often the header and footer) no longer disappear from the site.
+* Fix: the Template Library and Websites Import also work when the database accepts only small queries (they said the library was not available).
+* Fix: the Comments widget no longer uses an outdated WordPress file with block themes.
+* Fix: the sub-menu background of the Nav Menu widget also colors the mobile menu, so the items stay readable in dark headers.
 
 = 2.0.1 =
 * Fix: after a Websites Import the buttons in sliders, section templates and post cards link to your site, not to the demo site.

@@ -209,7 +209,11 @@ class Nav_Menu extends Base {
 			array(
 				'label'     => esc_html__( 'Background', 'theme-builder-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .tbfe-nav .sub-menu, {{WRAPPER}} .tbfe-nav.is-mobile .tbfe-nav__menu' => 'background-color: {{VALUE}};' ),
+				// Also the panel of the mobile menu (a variable, the panel is styled only below the breakpoint).
+				'selectors' => array(
+					'{{WRAPPER}} .tbfe-nav .sub-menu' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}}'                     => '--tbfe-nav-panel: {{VALUE}};',
+				),
 			)
 		);
 		$this->add_control(

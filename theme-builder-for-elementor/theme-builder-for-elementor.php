@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Theme Builder For Elementor
+ * Plugin Name:       Theme Builder For Elementor & Starter Templates
  * Plugin URI:        https://blocks-wp.com/theme-builder-for-elementor/
  * Description:       Build the header, footer, single posts and pages, archives and the 404 page of any theme with the free Elementor.
- * Version:           2.0.1
+ * Version:           2.0.2
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
@@ -12,14 +12,14 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       theme-builder-for-elementor
- * Elementor tested up to: 4.3.6
+ * Elementor tested up to: 4.4.2
  *
  * @package TBFE
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TBFE_VERSION', '2.0.1' );
+define( 'TBFE_VERSION', '2.0.2' );
 define( 'TBFE_FILE', __FILE__ );
 define( 'TBFE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'TBFE_URL', plugin_dir_url( __FILE__ ) );
